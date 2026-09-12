@@ -64,8 +64,9 @@ public void onTicketCreate(TicketCreateEvent event) {
   preview (`id()` is `0`, `status()` is always `OPEN`) - cancelling stops the creation entirely,
   before anything reaches the database or Discord.
 - **`TicketClaimEvent`** - fires before an existing ticket is marked claimed. `getTicket()` is
-  the real, already-persisted ticket; `getStaffUuid()` is who's about to claim it. Cancelling
-  leaves it unclaimed.
+  the real, already-persisted ticket; `getDiscordUserId()` is the Discord snowflake of whoever's
+  about to claim it - claiming is purely a Discord action and never requires a Minecraft
+  account. Cancelling leaves it unclaimed.
 - **`TicketCloseEvent`** - fires before an existing ticket is closed. `getReason()` is the close
   reason about to be recorded. Cancelling leaves it open.
 - **`TicketMessageEvent`** - fires before a live-chat message is persisted and relayed, in either

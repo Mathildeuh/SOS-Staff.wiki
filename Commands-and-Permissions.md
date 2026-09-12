@@ -8,7 +8,8 @@ The label `/ticket` and its aliases `/support`/`/sos` are all configurable via
 | Command | Effect |
 |---|---|
 | `/ticket` | Show your active ticket's id, status, and priority (same as `/ticket status`) |
-| `/ticket new` | Open the creation menu (GUI or chat, per `creation-ui`) |
+| `/ticket <reason>` | Create a ticket in one step, in the first configured category |
+| `/ticket new` | Open the category/preset creation panel (free text falls back to a chat prompt) |
 | `/ticket new <category>` | Create a ticket directly in that category, with no opening message |
 | `/ticket status` | Same as bare `/ticket` |
 | `/ticket list` | List every ticket you've ever opened, with its id, category, and status |
@@ -31,13 +32,20 @@ Clicking a ticket in the admin panel teleports you to its player (if online) and
 in-game chat to that ticket - whatever you type next relays into its Discord channel, the same
 as if you were the reporter, until you attach to a different ticket or disconnect.
 
-## Action-button permissions
+## Claiming and action-button permissions
+
+**Claiming a ticket is a pure Discord action** - it records the Discord user who clicked
+"Claim" and has nothing to do with being online in Minecraft or having a matching username.
 
 Every entry under `discord.action-buttons` in `config.yml` defines its own permission node
-(convention: `sosstaff.action.<button-id>`), checked against the Minecraft account resolved from
-the Discord clicker's display name - see the account-linking note in
-[Configuration](Configuration#discordaction-buttons). A button without that permission is
-still visible but does nothing when clicked.
+(convention: `sosstaff.action.<button-id>`). If the clicker's Discord display name matches an
+online Minecraft player, that permission is checked normally against their account; otherwise
+the action runs anyway, trusting that anyone with access to the ticket channel
+(`discord.permissions.staff-roles`) is allowed to use it - there is no way to check a Bukkit
+permission for a Discord account with no online session and no account-linking system (see
+[Configuration](Configuration#discordaction-buttons)). The one exception is
+`TELEPORT_TO_PLAYER`/`TELEPORT_PLAYER_TO_STAFF`, which move an actual Minecraft character and so
+still require an online, name-matched account.
 
 ## PlaceholderAPI
 

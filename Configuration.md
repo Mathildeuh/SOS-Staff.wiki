@@ -14,17 +14,16 @@ commands:
 
 The player-facing command's label and aliases. `/sostaff` (the staff command) is fixed.
 
-## `creation-mode` and `creation-ui`
+## `creation-mode`
 
 ```yaml
 creation-mode: BOTH        # PRESET | FREE_INPUT | BOTH
-creation-ui: GUI           # GUI | CHAT
 ```
 
-`creation-mode` is the default creation flow, overridable per category (below). `PRESET` shows a
-list of common issues to pick from; `FREE_INPUT` asks the player to type their own description
-(via an anvil GUI if `creation-ui: GUI`, or a plain chat prompt if `creation-ui: CHAT`); `BOTH`
-offers a "write your own" option alongside the presets.
+The default creation flow, overridable per category (below). `PRESET` shows a list of common
+issues to pick from; `FREE_INPUT` prompts the player to type their own description in chat;
+`BOTH` offers a "write your own" option alongside the presets. `/ticket <reason>` skips all of
+this and creates a ticket directly, in the first configured category.
 
 ## `categories`
 
@@ -127,11 +126,13 @@ Reserved internal `command` keys: `HEAL`, `FEED`, `KICK`, `FREEZE`, `UNFREEZE`,
 `TELEPORT_TO_PLAYER` (bring the clicking staff member to the ticket's player),
 `TELEPORT_PLAYER_TO_STAFF` (the reverse).
 
-> **No Discord-to-Minecraft account link exists.** Any action that needs to know *which*
-> Minecraft player clicked a Discord button (claiming a ticket, the two teleport actions, a
-> permission check) resolves it by matching the clicker's Discord **display name** against an
-> online player's Minecraft username. If they don't match, the action silently does nothing and
-> the bot replies that it couldn't find a matching online player.
+> **No Discord-to-Minecraft account link exists.** Claiming a ticket is entirely a Discord
+> concept and never needs one. The two teleport actions and the permission check on other action
+> buttons resolve the clicker to a Minecraft account by matching their Discord **display name**
+> against an online player's username. Teleporting genuinely needs that match (there is no
+> Minecraft character to move otherwise) and fails clearly if it can't find one; every other
+> action button still runs without a match, trusting Discord channel access
+> (`discord.permissions.staff-roles`) instead of a Bukkit permission check.
 
 ## `escalation`
 
